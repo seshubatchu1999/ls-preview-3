@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logistics Studio</title>
+  <link rel="icon" type="image/png" href="assets/LS_Short%20Logo.png">
+  <meta name="claude:search"
+    content="A multi-page marketing website for Logistics Studio, an AI native freight automation platform. Visitors browse the platform, a fleet of AI agents, solutions by persona, engineering services (enterprise applications, EDI, middleware), integrations, the company story and a demo request form. Styled in deep blue and orange with Poppins type, illustrated freight scenes and mock run logs, similar to a SaaS product site.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Archivo:wght@800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="hd">
+    <div class="wrap">
+      <a class="logo" href="#home" aria-label="Logistics Studio home">
+        <img class="lockup" src="assets/Logistics%20Studio_transparent.png" alt="" aria-hidden="true">
+              </a>
+      <span class="tagl">The orchestration studio for freight.</span>
+      <nav class="nav" id="nav">
+        <a class="nt" href="#agents">Agents</a><a class="nt" href="#solutions">Solutions</a><a class="nt"
+          href="#services">Services</a><a class="nt" href="#about">Company</a>
+      </nav>
+      <div class="acts"><a class="btn p" href="#book-a-demo">Get In Touch</a></div>
+      <details class="burger">
+        <summary aria-label="Toggle navigation menu"><img class="ic-menu" src="assets/svg/menu.svg" width="22" height="22" alt="" aria-hidden="true"><img class="ic-close" src="assets/svg/close.svg" width="22" height="22" alt="" aria-hidden="true"></summary>
+        <nav id="mnav" aria-label="Mobile navigation">
+          <a href="#agents">Agents</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#services">Services</a>
+          <a href="#about">Company</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="view">
+    <section id="home-page">
+      <div class="hero cine">
+        <div class="hbg" aria-hidden="true">
+          <video class="hvid" autoplay muted loop playsinline preload="auto" src="Vids/magnific_cinematic-low-tracking-shot-keeping_dtZvQO7XSL.mp4" aria-hidden="true" tabindex="-1"></video>
+          <div class="hshade"></div>
+          <div class="glow" id="glow"></div>
+          <div class="grain"></div>
+        </div>
+        <div class="wrap">
+          <div>
+            <h1 id="hh"><span class="hl hl1">Freight, orchestrated.</span><span class="hl hl2">From Partner to Payment.</span>
+            </h1>
+            <p class="lead hin hsub" style="animation-delay:.9s">AI and Automation, EDI integration, custom engineering for 3PLs, freight brokers and carriers.</p>
+            <div class="row hin" style="animation-delay:1.1s"><a class="btn p ar" href="#book-a-demo">Get In Touch<svg class="ar-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a><a
+                class="btn s ar" href="#agents">See the agents<svg class="ar-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+          </div>
+        </div>
+        <div class="hscroll" aria-hidden="true"><span></span></div>
+      </div>
+      <section class="partners" aria-label="Our partners">
+        <div class="wrap">
+          <h2 class="pt-h">Trusted by the world’s leading enterprises for whom logistics is <span>mission
+              critical</span></h2>
+        </div>
+        <div class="pt-wrap">
+          <div class="pt-track">
+            <div class="pl-slot"><img class="pl" src="assets/partners/echo-global-logistics.png" alt="Echo Global Logistics"></div>
+            <div class="pl-slot"><img class="pl" src="assets/partners/j-b-hunt.svg" alt="J.B. Hunt"></div>
+            <div class="pl-slot"><img class="pl" src="assets/partners/transplace.svg" alt="Transplace"></div>
+            <div class="pl-slot"><img class="pl" src="assets/partners/choptank-transport.svg" alt="Choptank Transport"></div>
+            <div class="pl-slot"><img class="pl" src="assets/partners/simple-logistics.svg" alt="Simple Logistics"></div>
+            <div class="pl-slot"><img class="pl" src="assets/partners/pgt-trucking.png" alt="PGT Trucking"></div>
+            <div class="pl-slot"><img class="pl" src="assets/partners/echo-global-logistics.png" alt="Echo Global Logistics"></div>
+            <div class="pl-slot"><img class="pl" src="assets/partners/j-b-hunt.svg" alt="J.B. Hunt"></div>
+            <div class="pl-slot"><img class="pl" src="assets/partners/transplace.svg" alt="Transplace"></div>
+            <div class="pl-slot"><img class="pl" src="assets/partners/choptank-transport.svg" alt="Choptank Transport"></div>
+            <div class="pl-slot"><img class="pl" src="assets/partners/simple-logistics.svg" alt="Simple Logistics"></div>
+            <div class="pl-slot"><img class="pl" src="assets/partners/pgt-trucking.png" alt="PGT Trucking"></div>
+          </div>
+        </div>
+      </section>
+      <div id="home-rest"></div>
+    </section>
+    <div id="page"></div>
+  </main>
+  <footer class="ft">
+    <div class="wrap" id="ftcols"></div>
+    <div class="wrap base" style="display:flex"><span>© 2026 Logistics Studio, an Imaginnovate company. All rights
+        reserved.</span><span>Built for freight. Ready for what comes next.</span></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
