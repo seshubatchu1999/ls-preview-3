@@ -1,0 +1,12 @@
+# Logistics Studio — Story & Agent Polish
+
+Extract the full ZIP and open the root `index.html`, or serve the directory over HTTPS. Keep assets and Vids beside the HTML, CSS and JavaScript. Existing LS.zip layout, branding, navigation, homepage content, agent routes and page content are retained.
+
+## What changed
+- The Agent Fleet keeps its original compact right-hand spotlight and two-column roster. Video is a full-bleed layer at 100% element opacity, with a single graduated light scrim concentrated behind the left-side content. The right side remains visibly moving. The user can click/tap an agent; desktop supports hover and unattended automatic selection; mobile uses explicit selection. Inactive descriptions disappear instantly to prevent ghosted or overlapping copy. All ten individual agent videos remain paired with their corresponding detail pages.
+- The story is a product-documentary sequence rather than a portrait montage. Six dedicated shots follow the same illustrative load: inbox detail, rate spreadsheet, American white semi-truck, approval tablet insert, delivery documentation in the warehouse, then an evening laptop/invoice close-up. Chapters 3, 5 and 6 are new licensed stock footage; 1, 2 and 4 are editorial reframes of supplied stock. No repeated lead-person portraits. This is an illustrative stock sequence, not a literal filmed record of the same truck, facility or actor. The delivery warehouse scene depicts documentation, not a recorded delivery of Load L-48291.
+- All six chapters have individual 1080x1080 masters and 720x720 mobile encodes, framed for the existing near-square story card. Each chapter retains its own poster, timestamp, product card, and status, tied to scroll selection. Each plays once when selected, then holds the final frame; it never runs ahead into another chapter's footage.
+- Timeline unchanged: 08:58:00, 08:58:45, 09:05:00, 09:09:00, 18:12:00, 18:20:00; 45 seconds from order to quote, same-day invoice.
+- Original hero, content and routes retained, including the supplied front-end-only demo form. Media is local, muted, inline and on-demand. Reduced-motion users see the matching poster.
+- New stock acquisitions used the user's existing Magnific stock entitlement. Catalog quote total was 900 credits; account balance showed no decrease (31,441 before and after). No video-generation credits spent.
+- See MEDIA-MAP.csv and MEDIA-QA.json for media and checks.

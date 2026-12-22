@@ -34,7 +34,7 @@
           t: 'Reads every freight document that arrives, extracts the fields that matter and files them against the right load.',
           b: ['BOLs, PODs and lumper receipts', 'Handwriting, stamps and photos', 'Matched to the load automatically'],
           ins: [['Signed POD photo', 'Texted by the driver'], ['Bill of lading', 'Scanned at the dock'], ['Delivery receipt', 'Emailed by the carrier']],
-          out: [['Document', 'POD for L-48291'], ['Signed', 'Yes, 14:12'], ['Pieces', '22 of 22'], ['Exceptions', 'None'], ['Billing packet', 'Ready']],
+          out: [['Document', 'POD for L-48291'], ['Signed', 'Yes, 18:12'], ['Pieces', '22 of 22'], ['Exceptions', 'None'], ['Billing packet', 'Ready']],
           caps: [['Any document type', 'BOLs, PODs, rate cons, delivery receipts, accessorial receipts and customs forms.'], ['Messy inputs welcome', 'Skewed scans, phone photos, handwriting and stamps.'], ['Load matching', 'Uses references, lanes and dates to attach each page to the right shipment.'], ['Exception flags', 'Shortages, damages and missing signatures are raised before billing.']],
           io: [['Proof documents', ['PODs and BOLs', 'Delivery receipts']], ['Accessorial backup', ['Lumper and detention receipts', 'Scale tickets']], ['Compliance', ['Insurance certificates', 'Customs paperwork']]],
           oc: [['Billing starts the same day', 'Packets assemble as documents arrive.'], ['Fewer disputes', 'Exceptions are caught before the invoice goes out.'], ['A searchable record', 'Every page is linked to its load.']]
@@ -74,7 +74,7 @@
           t: 'Combines ELD telematics, automated check calls and predictive ETAs from traffic, weather and hours of service so exceptions are caught before windows are missed.',
           b: ['Telematics first, automated check calls when needed', 'Live HOS-aware predictive ETAs', 'Proactive customer updates and exception routing'],
           ins: [['Telematics ping', 'From the ELD and GPS feed'], ['Driver hours & weather', 'Remaining drive time and route risk'], ['Customer request', 'Where is my load']],
-          out: [['Load', 'L-48291'], ['Planned arrival', '13:00'], ['Predicted ETA', '14:40'], ['Risk', 'High · Delay flagged'], ['Updates', 'Customer & dispatch notified']],
+          out: [['Load', 'L-48291'], ['Planned arrival', '18:00'], ['Predicted ETA', '18:12'], ['Risk', 'High · Delay flagged'], ['Updates', 'Customer & dispatch notified']],
           caps: [['Telematics first', 'Uses ELD and visibility feeds before calling anyone.'], ['Automated check calls', 'Voice and text outreach when tracking data is missing.'], ['Predictive ETAs', 'Combines live position, driver hours, traffic and weather to flag delay risk early.'], ['Exception routing', 'Late, stopped or off-route loads escalate to the right coordinator with context.']],
           io: [['Sources', ['ELD, GPS and visibility feeds', 'Driver hours of service']], ['Channels', ['Voice', 'SMS and email']], ['Outputs', ['Live status & predicted ETA', 'Customer & delay alerts']]],
           oc: [['Check call desk freed', 'Coordinators handle real exceptions only.'], ['Earlier warnings', 'Delays surface hours before a missed window.'], ['Happier customers', 'Proactive updates arrive before they ask.']]
@@ -304,21 +304,196 @@
       const truckBand = (h = 150) => `<svg viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><filter id="cs2" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1b2a55" flood-opacity=".16"/></filter><linearGradient id="gRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:light-dark(#eef1f8,#18285e)"/><stop offset="1" style="stop-color:light-dark(#dfe5f1,#101e50)"/></linearGradient><radialGradient id="gTire" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#5b6890"/><stop offset="1" stop-color="#1e2a50"/></radialGradient><g id="ctruck"><ellipse cx="150" cy="104" rx="152" ry="10" fill="#1b2a55" opacity=".12"/><g filter="url(#cs2)"><rect x="-4" y="80" width="298" height="12" rx="6" fill="#9aa7c7"/><rect x="0" y="4" width="200" height="78" rx="12" style="fill:var(--cc,#f2652f)"/><path d="M22 14V72M40 14V72M58 14V72M76 14V72M94 14V72M112 14V72M130 14V72M148 14V72M166 14V72" stroke="#000" stroke-opacity=".12" stroke-width="5" stroke-linecap="round"/><path d="M22 14V72M40 14V72M58 14V72M76 14V72M94 14V72M112 14V72M130 14V72M148 14V72M166 14V72" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round" transform="translate(-3 0)"/><rect x="4" y="8" width="192" height="10" rx="5" fill="#fff" opacity=".35"/><rect x="182" y="14" width="10" height="58" rx="4" fill="#000" opacity=".1"/><rect x="206" y="18" width="86" height="66" rx="20" style="fill:var(--cab,#2c55d8)"/><rect x="210" y="22" width="78" height="14" rx="7" fill="#fff" opacity=".22"/><rect x="232" y="30" width="48" height="24" rx="10" fill="#d6e4ff"/><rect x="236" y="33" width="20" height="6" rx="3" fill="#fff" opacity=".8"/><rect x="278" y="62" width="16" height="10" rx="5" fill="#ffd9a8"/></g><g><circle cx="38" cy="96" r="17" fill="url(#gTire)"/><circle cx="78" cy="96" r="17" fill="url(#gTire)"/><circle cx="252" cy="96" r="17" fill="url(#gTire)"/><circle cx="38" cy="96" r="6" fill="#e6ebf7"/><circle cx="78" cy="96" r="6" fill="#e6ebf7"/><circle cx="252" cy="96" r="6" fill="#e6ebf7"/></g></g></defs><rect x="-4000" y="40" width="9440" height="110" class="road"/><rect x="-4000" y="40" width="9440" height="5" style="fill:light-dark(#fff,#24377a)"/><line class="lane" x1="-4000" y1="98" x2="5440" y2="98"/><g class="bt2"><g transform="translate(0 22) scale(-.5 .5)"><use href="#ctruck" style="--cc:#edad4f;--cab:#1c3fb5"/></g></g><g class="bt1"><g transform="translate(0 52) scale(.72)"><use href="#ctruck" style="--cc:#f2652f"/></g></g><g class="bt3"><g transform="translate(0 52) scale(.72)"><use href="#ctruck" style="--cc:#1368f6;--cab:#0b2a8a"/></g></g></svg>`;
       /* ---------- film (local videos in /Vids) ---------- */
       const VID = {
-        hero: 'magnific_cinematic-low-tracking-shot-keeping_dtZvQO7XSL.mp4',
-        intake: 'magnific_hand-motion-subtle-and-physically-natural_UPFy8CFwny.mp4',
-        pricing: 'magnific_slow-cinematic-dolly-past-freight-brokers-desk_EbD5a4xuuO.mp4',
-        linehaul: 'magnific_smooth-aerial-camera-follows-two-us-conventional_rghw4ooxtc.mp4',
-        guard: 'magnific_subtle-cinematic-camera-slide_P3kia1842C.mp4',
-        settlement: 'magnific_closeup-smooth-cinematic-camera-push_gOuJBbmSXO.mp4',
-        engineering: 'magnific_slow-precision-tracking-camera-sliding-along-silver_LwfUe5mswO.mp4',
-        voice: 'magnific_subtle-cinematic-dolly_lJEP3H8gv9.mp4',
-        night: 'magnific_conventional-american-semi-tractor-pulls-out-of-the-dock_1lmUPmyr4r.mp4'
+  "hero": "refresh/closing-freight.mp4",
+  "problem": "refresh/problem.mp4",
+  "engineering": "refresh/engineering.mp4",
+  "night": "magnific_conventional-american-semi-tractor-pulls-out-of-the-dock_1lmUPmyr4r.mp4",
+  "agent-mail2order": "refresh/agent-mail2order.mp4",
+  "agent-docflow": "refresh/agent-docflow.mp4",
+  "agent-pricing": "refresh/agent-pricing.mp4",
+  "agent-loadflow": "refresh/agent-loadflow.mp4",
+  "agent-invoiceflow": "refresh/agent-invoiceflow.mp4",
+  "agent-trackflow": "refresh/agent-trackflow.mp4",
+  "agent-voice": "refresh/agent-voice.mp4",
+  "agent-chat": "refresh/agent-chat.mp4",
+  "agent-rpa": "refresh/agent-rpa.mp4",
+  "agent-custom": "refresh/agent-custom.mp4",
+  "chapter-01": "refresh/chapter-01.mp4",
+  "chapter-02": "refresh/chapter-02.mp4",
+  "chapter-03": "refresh/chapter-03.mp4",
+  "chapter-04": "refresh/chapter-04.mp4",
+  "chapter-05": "refresh/chapter-05.mp4",
+  "chapter-06": "refresh/chapter-06.mp4"
+};
+      const videoPositions = {"problem":"63% 50%","engineering":"52% 50%","agent-mail2order":"52% 50%","agent-pricing":"52% 50%","agent-voice":"52% 50%","agent-trackflow":"55% 50%","hero":"50% 50%"};
+      const compactMedia = () => window.matchMedia('(max-width: 900px)').matches || Boolean(navigator.connection && navigator.connection.saveData);
+      const vid = (k, cls = '', manual = false) => {
+        const file = VID[k], fresh = file.startsWith('refresh/');
+        const poster = fresh ? 'Vids/' + file.replace('.mp4','.webp') : 'Vids/' + file.replace('.mp4','.webp');
+        const small = ' data-mobile="Vids/' + file.replace('.mp4','-mobile.mp4') + '"';
+        const blend = ['hero','night','agent-invoiceflow','agent-mail2order','problem'].includes(k) ? ' data-blend=".8"' : '';
+        const framing = videoPositions[k] ? ' style="object-position:' + videoPositions[k] + '"' : '';
+        return `<video class="lv ${cls}" muted loop playsinline preload="none" poster="${poster}" data-src="Vids/${file}"${small}${framing}${blend}${manual ? ' data-manual="1"' : ''} aria-hidden="true" tabindex="-1"></video>`;
       };
-      const vid = (k, cls = '', manual = false) => `<video class="lv ${cls}" muted loop playsinline preload="none" data-src="Vids/${VID[k]}"${manual ? ' data-manual="1"' : ''} aria-hidden="true" tabindex="-1"></video>`;
-      const loadV = v => { if (!v.getAttribute('src') && v.dataset.src) { v.preload = 'metadata'; v.src = v.dataset.src } };
-      const playV = v => { loadV(v); if (RM) return; const p = v.play(); if (p && p.catch) p.catch(() => { }) };
-      const vIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) playV(e.target); else e.target.pause() }), { rootMargin: '150px 0px' });
-      const watchV = root => root.querySelectorAll('video.lv:not([data-manual])').forEach(v => vIO.observe(v));
+      const mediaURL = (v, alternate = false) => {
+        const d = v.dataset, small = compactMedia();
+        return alternate ? (small && d.nextMobile ? d.nextMobile : d.nextSrc) : (small && d.mobile ? d.mobile : d.src);
+      };
+      const loadV = (v, eager = false) => {
+        if (RM) return;
+        if (eager) v.preload = 'auto';
+        if (!v.getAttribute('src') && v.dataset.src) {
+          v.preload = eager ? 'auto' : 'metadata';
+          v.src = mediaURL(v);
+          v.load();
+        }
+      };
+      const safePlay = v => {
+        if (RM) return Promise.resolve(false);
+        try { return Promise.resolve(v.play()).then(() => true, () => false); }
+        catch (_) { return Promise.resolve(false); }
+      };
+      const playV = v => { loadV(v, true); return safePlay(v); };
+
+      /* Cinematic backgrounds: keep the outgoing frame on screen while the next
+         video has decoded a real frame. No exposed end-of-file seek or poster flash. */
+      const loops = new Map();
+      const waitFrame = (v, cb) => {
+        let done = false, frame = 0, timer = 0;
+        const finish = () => {
+          if (done) return; done = true;
+          clearTimeout(timer);
+          if (frame && v.cancelVideoFrameCallback) v.cancelVideoFrameCallback(frame);
+          cb(v.readyState >= 2 && !v.paused);
+        };
+        if (v.requestVideoFrameCallback) frame = v.requestVideoFrameCallback(finish);
+        timer = setTimeout(finish, 180);
+        return () => {
+          if (done) return; done = true; clearTimeout(timer);
+          if (frame && v.cancelVideoFrameCallback) v.cancelVideoFrameCallback(frame);
+        };
+      };
+      const setLayer = (v, opacity, z, seconds = 0) => {
+        v.style.transition = seconds ? `opacity ${seconds}s linear` : 'none';
+        v.style.zIndex = z;
+        v.style.opacity = opacity;
+      };
+      const rewind = v => {
+        v.pause();
+        try { if (v.readyState >= 1) v.currentTime = 0; } catch (_) {}
+      };
+      const makeLoop = v => {
+        const container = document.createElement('div');
+        container.className = 'video-loop';
+        container.setAttribute('aria-hidden','true');
+        v.parentNode.insertBefore(container, v);
+        container.append(v);
+        const b = v.cloneNode(false);
+        b.classList.remove('lv','hvid');
+        b.classList.add('loop-buffer');
+        for (const attr of ['autoplay','id','src','data-src','data-mobile','data-next-src','data-next-mobile']) b.removeAttribute(attr);
+        b.muted = true; b.defaultMuted = true; b.playsInline = true; b.loop = false;
+        b.preload = 'auto';
+        container.append(b);
+        v.muted = true; v.loop = false; v.preload = 'auto';
+        loadV(v, true);
+        b.src = mediaURL(v, Boolean(v.dataset.nextSrc)) || mediaURL(v);
+        if (v.dataset.nextPoster) b.poster = v.dataset.nextPoster;
+        b.load();
+        setLayer(v, 1, 1); setLayer(b, 0, 0);
+        const state = {
+          root:v, container, active:v, next:b, running:false, visible:false,
+          phase:'idle', raf:0, timer:0, cancelFrame:null, serial:0,
+          blend: Number(v.dataset.blend || (v.dataset.nextSrc ? '.85' : '.65'))
+        };
+        loops.set(v,state);
+        return state;
+      };
+      const finishHandoff = st => {
+        const old = st.active, incoming = st.next;
+        setLayer(incoming,1,1);
+        setLayer(old,0,0);
+        st.active=incoming; st.next=old;
+        st.phase='idle'; st.timer=0;
+        rewind(old);
+      };
+      const stopLoop = st => {
+        st.running=false; st.serial++;
+        cancelAnimationFrame(st.raf); st.raf=0;
+        clearTimeout(st.timer); st.timer=0;
+        if (st.cancelFrame) st.cancelFrame(); st.cancelFrame=null;
+        if (st.phase === 'fade') finishHandoff(st);
+        else if (st.phase !== 'idle') {
+          setLayer(st.next,0,0); rewind(st.next); st.phase='idle';
+        }
+        st.active.pause(); st.next.pause();
+      };
+      const handoff = st => {
+        if (st.phase !== 'idle' || !st.running || st.next.readyState < 2 || st.next.seeking) return;
+        st.phase='arming';
+        const serial = ++st.serial, incoming=st.next;
+        setLayer(incoming,0,2);
+        const abandon = () => {
+          if (serial !== st.serial) return;
+          setLayer(incoming,0,0); rewind(incoming); st.phase='idle';
+        };
+        safePlay(incoming).then(ok => {
+          if (serial !== st.serial || !st.running) return;
+          if (!ok) return abandon();
+          st.cancelFrame = waitFrame(incoming, ready => {
+            st.cancelFrame=null;
+            if (serial !== st.serial || !st.running) return;
+            if (!ready) return abandon();
+            const remaining=st.active.duration-st.active.currentTime;
+            const blend=Math.max(.12,Math.min(st.blend,remaining-.045));
+            st.phase='fade';
+            setLayer(incoming,1,2,blend);
+            st.timer=setTimeout(() => {
+              if (serial===st.serial && st.running) finishHandoff(st);
+            },blend*1000+24);
+          });
+        });
+      };
+      const tickLoop = st => {
+        if (!st.running) return;
+        if (!st.root.isConnected) { stopLoop(st); loops.delete(st.root); vIO.unobserve(st.root); return; }
+        const a=st.active, remaining=a.duration-a.currentTime;
+        if (st.phase==='idle' && Number.isFinite(remaining) &&
+            remaining <= st.blend+.60 && a.currentTime > .4) handoff(st);
+        st.raf=requestAnimationFrame(()=>tickLoop(st));
+      };
+      const startLoop = st => {
+        if (RM || document.hidden || !st.visible || st.running) return;
+        st.running=true;
+        safePlay(st.active);
+        st.raf=requestAnimationFrame(()=>tickLoop(st));
+      };
+      const pruneLoops = () => {
+        for (const [v, st] of loops) if (!v.isConnected) {
+          stopLoop(st); vIO.unobserve(v); loops.delete(v);
+          st.active.removeAttribute('src'); st.next.removeAttribute('src');
+          st.active.load(); st.next.load();
+        }
+      };
+      const vIO = new IntersectionObserver(es => es.forEach(e => {
+        const v=e.target;
+        if (RM) return;
+        if (e.isIntersecting && v.isConnected) {
+          const st=loops.get(v)||makeLoop(v); st.visible=true; startLoop(st);
+        } else {
+          const st=loops.get(v);
+          if(st){st.visible=false;stopLoop(st);}
+        }
+      }), {rootMargin:'150px 0px'});
+      const watchV = root => {
+        if (!root || RM) return;
+        pruneLoops();
+        root.querySelectorAll('video.lv:not([data-manual]),video.hvid').forEach(v => vIO.observe(v));
+      };
+      document.addEventListener('visibilitychange',()=> {
+        pruneLoops();
+        for(const st of loops.values()) document.hidden ? stopLoop(st) : startLoop(st);
+      });
       const agName = id => (AG.find(a => a.id === id) || PLAT.find(p => p.id === id) || { n: id }).n;
       const agMark = (a, c = '') => `<span class="agm ${c}">${svgIc(a.ic)}</span>`;
 
@@ -370,24 +545,58 @@ ${inner ? `<div class="spin rev">${inner.map((e, i) => { const a = (i * 360 / in
         ['“Where’s my load?” all day', 'Service teams buried in calls', 'phone']
       ];
       const STORY = [
-        ['intake', '08:58', 'An order lands in the inbox.', 'Someone retypes it into the TMS, field by field.', 'Mail2Order Agent reads the email and builds the load in seconds.', ['order-creator', 'document-reader'], 'Order L-48291 created · 0 fields typed'],
-        ['voice', '09:01', 'The customer wants a price. Now.', 'The quote depends on who is at the desk and what they remember.', 'The pricing engine quotes from your lane history, inside your margin rules.', ['rate-negotiator'], 'Quote sent in 45 s · 12% margin'],
-        ['linehaul', '09:05', 'The load needs a truck.', 'Hours on load boards and rounds of phone tag.', 'LoadFlow Agent ranks compliant carriers. The Voice Agent calls and books the best one.', ['capacity-matcher', 'voice-assistant'], 'Carrier booked at $2,200'],
-        ['guard', '09:09', 'A judgment call comes up.', 'It waits in someone’s inbox until it is too late.', 'Agents pause and ask the right person. One tap to approve, and the work carries on.', ['guardrail-engine'], 'Approved by ops in one tap'],
-        ['settlement', '14:12', 'The freight is delivered.', 'Customers call asking where it is. The POD goes missing.', 'TrackFlow Agent tracked every mile. DocFlow Agent files the signed POD the moment it arrives.', ['shipment-tracking', 'document-reader'], 'POD matched · billing packet ready'],
-        ['night', '14:20', 'The truck rolls out. The invoice is already gone.', 'Carrier bills get paid unchecked while customer invoices wait.', 'InvoiceFlow Agent audits every bill and sends a clean invoice the same day.', ['invoice-processing'], '$150 overcharge caught · invoice sent']
+        ['chapter-01', '08:58:00', 'An order lands in the inbox.', 'Someone retypes it into the TMS, field by field.', 'Mail2Order Agent reads the email and builds the load in seconds.', ['order-creator', 'document-reader'], 'Order L-48291 created · 0 fields typed'],
+        ['chapter-02', '08:58:45', 'The customer wants a price. Now.', 'The quote depends on who is at the desk and what they remember.', 'The pricing engine quotes from your lane history, inside your margin rules.', ['rate-negotiator'], 'Quote sent in 45 s · 12% margin'],
+        ['chapter-03', '09:05:00', 'The load needs a truck.', 'Hours on load boards and rounds of phone tag.', 'LoadFlow Agent ranks compliant carriers. The Voice Agent calls and books the best one.', ['capacity-matcher', 'voice-assistant'], 'Carrier booked at $2,200'],
+        ['chapter-04', '09:09:00', 'A judgment call comes up.', 'It waits in someone’s inbox until it is too late.', 'Agents pause and ask the right person. One tap to approve, and the work carries on.', ['guardrail-engine'], 'Approved by ops in one tap'],
+        ['chapter-05', '18:12:00', 'The freight is delivered.', 'Customers call asking where it is. The POD goes missing.', 'After pickup and road transit, TrackFlow Agent confirms delivery. DocFlow Agent files the signed POD as soon as it arrives.', ['shipment-tracking', 'document-reader'], 'POD matched · billing packet ready'],
+        ['chapter-06', '18:20:00', 'The load is closed. The invoice is already sent.', 'Carrier bills get paid unchecked while customer invoices wait.', 'InvoiceFlow Agent audits every bill and sends a clean invoice the same day.', ['invoice-processing'], '$150 overcharge caught · invoice sent']
       ];
-      const storyHTML = () => `<section class="story" id="how-it-works"><div class="wrap"><div class="hd2 story-hd"><span class="mono">How it gets solved</span><h2 class="h2l">Follow one load.<br>Watch the busywork disappear.</h2><p class="lead">Six moments every freight team knows, and what changes when agents take the routine work.</p></div>
-<div class="story-grid"><div class="story-stage"><div class="story-frame">${STORY.map((s, i) => vid(s[0], 'sv' + (i ? '' : ' on'), true)).join('')}<div class="story-shade"></div><div class="story-time"><span id="stime">${STORY[0][1]}</span><small>Load L-48291</small></div><div class="story-hud"><span class="pulse"></span><span id="shud">${STORY[0][6]}</span></div><div class="story-dots">${STORY.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></div></div>
+      const flipHTML = t => t.split('').map(ch => ch === ':' ? '<i class="fc-sep"></i>' : `<b class="fc" data-d="${ch}"><u class="fc-t">${ch}</u><u class="fc-b">${ch}</u></b>`).join('');
+      const flipSet = (el, t) => { const cells = el.querySelectorAll('.fc'), ds = t.replace(/:/g, '');
+        cells.forEach((c, k) => { const n = ds[k]; if (c.dataset.d === n) return; const old = c.dataset.d; c.dataset.d = n;
+          c.querySelector('.fc-t').textContent = n; c.querySelector('.fc-b').textContent = old;
+          c.querySelectorAll('.fc-f').forEach(x => x.remove());
+          const f = document.createElement('u'); f.className = 'fc-f'; f.innerHTML = `<s>${old}</s><s>${n}</s>`; c.appendChild(f);
+          setTimeout(() => { c.querySelector('.fc-b').textContent = n; f.remove(); }, 230); }); };
+      const flipTo = (el, t) => { clearInterval(el._ft); const q = x => x.split(':').reduce((a, v) => a * 60 + +v, 0), a = q(el.dataset.t || t), b = q(t), fmt = n => [n / 3600 | 0, n / 60 % 60 | 0, n % 60].map(v => String(v).padStart(2, '0')).join(':');
+        el.dataset.t = t; if (a === b || matchMedia('(prefers-reduced-motion:reduce)').matches) { flipSet(el, t); return; }
+        let k = 0; const N = Math.min(14, Math.abs(b - a));
+        el._ft = setInterval(() => { k++; flipSet(el, k >= N ? t : fmt(Math.round(a + (b - a) * k / N))); if (k >= N) clearInterval(el._ft); }, 70); };
+      const storyHTML = () => `<section class="story" id="how-it-works"><div class="wrap"><div class="hd2 story-hd"><span class="mono">How it gets solved</span><h2 class="h2l">Follow one load.<br>Watch the busywork disappear.</h2><p class="lead">Six moments every freight team knows, and what changes when agents take the routine work. Illustrative journey · local time (24-hour clock).</p></div>
+<div class="story-grid"><div class="story-stage"><div class="story-frame">${STORY.map((c,i)=>`<div class="story-media${i?'':' on'}" data-story-media="${i}" aria-hidden="true"><img class="story-poster" src="Vids/refresh/${c[0]}.webp" alt="" decoding="async" loading="lazy">${vid(c[0],'story-clip',true).replace(' muted loop playsinline',' muted playsinline')}</div>`).join('')}<div class="story-shade"></div><div class="story-product" aria-label="Illustrative workflow visualization"><div class="sp-top"><span class="sp-brand"><img src="assets/svg/logo.svg" alt="" width="18" height="18"/><span class="sp-wordmark"><b>Logistics</b><span>Studio</span></span></span><span class="sp-demo">WORKFLOW</span></div><div class="sp-content" id="storyProduct"></div><div class="sp-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="story-time"><span id="stime" class="flip" role="timer" aria-label="Local time">${flipHTML(STORY[0][1])}</span><small>Load L-48291</small></div><div class="story-hud"><span class="pulse"></span><span id="shud">${STORY[0][6]}</span></div><div class="story-dots">${STORY.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></div></div>
 <div class="story-ch">${STORY.map((s, i) => `<article class="sc${i ? '' : ' on'}" data-i="${i}"><span class="sc-n">0${i + 1}<em>${s[1]}</em></span><h3>${s[2]}</h3><p class="sc-b"><span>Before</span>${s[3]}</p><p class="sc-a"><span>Now</span>${s[4]}</p><div class="sc-ag">${s[5].map(id => `<a href="#${id}">${agName(id)} ${AR}</a>`).join('')}</div></article>`).join('')}</div></div>
-<div class="story-sum">${[['0', 'fields retyped'], ['45 s', 'to send a quote'], ['1 tap', 'human approval'], ['Same day', 'invoice out the door']].map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div></section>`;
+<div class="story-sum">${[['0', 'fields retyped'], ['45 s', 'from order to quote'], ['1 tap', 'human approval'], ['Same day', 'invoice out the door']].map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div></section>`;
       const fleetGrid = () => `<div class="fgrid">${AG.map((a, i) => `<a class="fg" href="#${a.id}" style="--i:${i}">${agMark(a)}<b>${a.n}</b><span class="fg-x">Explore <span class="fg-arr">${svgIc('arrow')}</span></span></a>`).join('')}</div>`;
-      const fleetRoster = () => `<div class="spot"><div class="spot-list">${AG.map((a, i) => `<a href="#${a.id}"${i ? '' : ' class="on"'}>${agMark(a)}<b>${a.n}</b></a>`).join('')}</div><div class="spot-stage">${AG.map((a, i) => `<div class="spot-p${i ? '' : ' on'}">${agMark(a, 'lg')}<small>${a.g === 'Extend' ? 'Built to extend' : a.g}</small><h3>${a.n}</h3><p>${a.t}</p><a href="#${a.id}">Explore ${svgIc('arrow')}</a></div>`).join('')}</div></div>`;
-      const spotGo = (box, i) => { box.querySelectorAll('.spot-list a').forEach((e, n) => e.classList.toggle('on', n === i)); box.querySelectorAll('.spot-p').forEach((e, n) => e.classList.toggle('on', n === i)) };
-      const spotPick = e => { const a = e.target.closest && e.target.closest('.spot-list a'); if (a) spotGo(a.closest('.spot'), [...a.parentNode.children].indexOf(a)) };
-      document.addEventListener('mouseover', spotPick); document.addEventListener('focusin', spotPick);
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.addEventListener('animationend', e => { if (e.animationName !== 'spotbar') return; const box = e.target.closest('.spot'), l = [...box.querySelectorAll('.spot-list a')]; spotGo(box, (l.indexOf(e.target) + 1) % l.length) });
-      const homeRest = () => `<section class="band prob2"><div class="wrap prob2-in"><div class="prob2-media">${vid('pricing', 'pv')}<div class="prob2-cap"><span class="mono">Monday, 8:00 AM</span><b>Every load still starts with someone retyping an email.</b></div></div><div><span class="mono">The problem</span><h2 class="h2l" style="margin-top:10px">Logistics ops is drowning<br>in manual work</h2><p class="lead mute">Tenders, quotes, invoices and PODs still arrive as emails and PDFs. People key them in by hand before anything moves.</p><div class="prob2-list">${PROB.map((p, i) => `<div class="pb"><span class="pb-i">${svgIc(p[2])}</span><div><b>${p[0]}</b><span class="pb-c"><em>Impact</em>${p[1]}</span></div></div>`).join('')}</div></div></div></section>`
+      // The original two-column roster drives a single visible agent preview.
+      const fleetRoster = () => `<div class="spot"><div class="spot-list" role="group" aria-label="Choose an agent to preview">${AG.map((a,i)=>`<button type="button" class="spot-choice${i?'':' on'}" data-agent="${i}" aria-pressed="${!i}" aria-controls="agent-preview">${agMark(a)}<b>${a.n}</b></button>`).join('')}</div><div class="spot-stage" id="agent-preview">${AG.map((a,i)=>`<article class="spot-p${i?'':' on'}" ${i?'inert aria-hidden="true"':''}><div class="spot-media">${vid(AGX[a.id].v,'spot-video',true)}</div><div class="spot-copy">${agMark(a,'lg')}<small>${a.g==='Extend'?'Built to extend':a.g}</small><h3>${a.n}</h3><p>${a.t}</p><a href="#${a.id}">Explore ${svgIc('arrow')}</a></div></article>`).join('')}</div></div>`;
+      const fleetFx = root => {
+        const box=root.querySelector('.spot'); if(!box||box.dataset.ready)return; box.dataset.ready='1';
+        const choices=[...box.querySelectorAll('.spot-choice')], panels=[...box.querySelectorAll('.spot-p')];
+        const videos=panels.map(p=>p.querySelector('video')); let cur=0,visible=false,pinned=false,timer=0,state=null,hovered=false;
+        const clear=()=>{clearTimeout(timer);timer=0};
+        const release=()=>{ if(!state)return; stopLoop(state); const v=state.root; state.container.before(v); state.container.remove(); loops.delete(v); v.removeAttribute('src');v.load();state.next.removeAttribute('src');state.next.load();state=null; };
+        const schedule=()=>{clear();if(RM||!visible||pinned||hovered||document.hidden||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+          const duration=videos[cur].duration, ms=Math.max(8000,Number.isFinite(duration)?duration*1000+600:9000);
+          timer=setTimeout(()=>select((cur+1)%choices.length),ms);
+        };
+        const activate=()=>{if(!visible||document.hidden||RM)return; if(!state){state=makeLoop(videos[cur]);state.visible=true;}
+          state.visible=true;startLoop(state);schedule();};
+        const select=(i,manual=false)=>{ if(manual)pinned=true; clear();
+          if(i!==cur){release();cur=i;choices.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',String(k===i));});
+            panels.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i;p.setAttribute('aria-hidden',String(k!==i));});}
+          activate();};
+        choices.forEach((b,i)=>{ b.addEventListener('click',()=>select(i,true));
+          b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&matchMedia('(hover:hover)').matches)select(i);});
+          b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))select(i,true);});
+          videos[i].addEventListener('loadedmetadata',()=>{if(i===cur)schedule()});
+        });
+        box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;clear()}});
+        box.addEventListener('pointerleave',()=>{hovered=false;schedule()});
+        new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)activate();else{clear();if(state){state.visible=false;stopLoop(state)}}},{threshold:.12}).observe(box.querySelector('.spot-stage'));
+        document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();if(state)stopLoop(state)}else if(visible){if(state)state.visible=true;activate()}});
+      };
+      const homeRest = () => `<section class="band prob2"><div class="wrap prob2-in"><div class="prob2-media">${vid('problem', 'pv')}<div class="prob2-cap"><span class="mono">Monday, 8:00 AM</span><b>Every load still starts with someone retyping an email.</b></div></div><div><span class="mono">The problem</span><h2 class="h2l" style="margin-top:10px">Logistics ops is drowning<br>in manual work</h2><p class="lead mute">Tenders, quotes, invoices and PODs still arrive as emails and PDFs. People key them in by hand before anything moves.</p><div class="prob2-list">${PROB.map((p, i) => `<div class="pb"><span class="pb-i">${svgIc(p[2])}</span><div><b>${p[0]}</b><span class="pb-c"><em>Impact</em>${p[1]}</span></div></div>`).join('')}</div></div></div></section>`
         + storyHTML()
         + `<section class="band alt orch"><div class="wrap"><div class="hd2"><span class="mono">Orchestration</span><h2 style="margin-top:10px">Logistics Studio Orchestrates Every Workflow</h2><p class="lead mute">Agents hand work to each other like a well-run team. You set the rules, and people step in only where it counts.</p></div>${oflHTML()}${oflFeat()}</div></section>`
         + `<section class="band fleet3"><div class="wrap"><div class="hd2 fleet3-hd"><span class="mono">The agent fleet</span><h2 style="margin-top:10px">Ten agents. One shared mission.</h2><p class="lead mute">Each one owns a job your team does by hand today.</p></div>${fleetRoster()}<p class="fleet3-all"><a class="btn s ar" href="#agents">Compare all agents${AR}</a></p></div></section>`
@@ -400,24 +609,24 @@ ${inner ? `<div class="spin rev">${inner.map((e, i) => { const a = (i * 360 / in
 
       /* ---------- agent page illustrations ---------- */
       const rtHTML = () => `<div class="rt2" id="rt2"><div class="lc-top"><span class="mono">Load L-48291 · on the move</span><span class="lc-st"><span class="pulse"></span><span id="rtst">Tendered</span></span></div><div class="rt-wrap"><div class="rt-in"><svg viewBox="0 0 600 170" class="rt-svg" aria-hidden="true"><path id="rtp" d="M30 95 C110 20 170 150 250 95 S390 30 450 85 S540 140 572 70" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/><path id="rtq" d="M30 95 C110 20 170 150 250 95 S390 30 450 85 S540 140 572 70" fill="none" stroke="url(#rtg)" stroke-width="10" stroke-linecap="round"/><path d="M30 95 C110 20 170 150 250 95 S390 30 450 85 S540 140 572 70" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 10" opacity=".9"/><defs><linearGradient id="rtg" x1="0" x2="1"><stop offset="0" stop-color="#1368f6"/><stop offset="1" stop-color="#f2652f"/></linearGradient></defs><g id="rtstops"></g><g id="rttruck"><g transform="scale(1.35)"><rect x="-17" y="-11" width="22" height="16" rx="4" fill="#f2652f"/><rect x="6" y="-7" width="12" height="12" rx="3" fill="#1c3fb5"/><rect x="9" y="-5" width="6" height="4" rx="1.5" fill="#d6e4ff"/><circle cx="-10" cy="7" r="3.6" fill="#1e2a50"/><circle cx="12" cy="7" r="3.6" fill="#1e2a50"/></g></g></svg><div id="rtlabels"></div></div></div></div>`;
-      const trackVis = () => `<div class="tv"><div>${orbit('<span style="display:block;margin-bottom:4px;color:var(--blue2)">' + svgIc('truck') + '</span><b>Load</b><span>L-48291</span>', ENT)}</div><div>${rtHTML()}<div class="tv-eta">${[['Planned arrival', '13:00'], ['Predicted ETA', '14:40'], ['Risk', 'High · weather and driver hours'], ['Action', 'Customer and dispatch notified']].map((r, i) => `<div class="${i === 2 ? 'risk' : ''}"><small>${r[0]}</small><b>${r[1]}</b></div>`).join('')}</div></div></div>`;
-      const docVis = () => { const F = [['Shipper', 'Midwest Foods Co.'], ['Consignee', 'Lone Star Grocers'], ['Pickup', 'Kansas City, MO'], ['Delivery', 'Dallas, TX'], ['Pieces', '22 of 22'], ['Signed', 'Yes · 14:12']]; return `<div class="dv"><div class="dv-doc"><div class="dv-h"><b>Proof of delivery</b><span>L-48291</span></div>${F.map((f, i) => `<div class="dv-r" style="--i:${i}"><small>${f[0]}</small><span>${f[1]}</span></div>`).join('')}<div class="dv-sig">J. Ramirez</div><div class="dv-scan"></div></div><div class="dv-arrow">${svgIc('arrow')}</div><div class="dv-out"><div class="dv-oh">${agMark({ ic: 'scan' }, 'sm')}<b>Read by DocFlow Agent</b></div>${F.map((f, i) => `<div class="dv-o" style="--i:${i}"><small>${f[0]}</small><b>${f[1]}</b><i>✓</i></div>`).join('')}<div class="dv-ok">Filed to load L-48291 · billing packet ready</div></div></div>` };
+      const trackVis = () => `<div class="tv"><div>${orbit('<span style="display:block;margin-bottom:4px;color:var(--blue2)">' + svgIc('truck') + '</span><b>Load</b><span>L-48291</span>', ENT)}</div><div>${rtHTML()}<div class="tv-eta">${[['Planned arrival', '18:00'], ['Predicted ETA', '18:12'], ['Risk', 'High · weather and driver hours'], ['Action', 'Customer and dispatch notified']].map((r, i) => `<div class="${i === 2 ? 'risk' : ''}"><small>${r[0]}</small><b>${r[1]}</b></div>`).join('')}</div></div></div>`;
+      const docVis = () => { const F = [['Shipper', 'Midwest Foods Co.'], ['Consignee', 'Lone Star Grocers'], ['Pickup', 'Kansas City, MO'], ['Delivery', 'Dallas, TX'], ['Pieces', '22 of 22'], ['Signed', 'Yes · 18:12']]; return `<div class="dv"><div class="dv-doc"><div class="dv-h"><b>Proof of delivery</b><span>L-48291</span></div>${F.map((f, i) => `<div class="dv-r" style="--i:${i}"><small>${f[0]}</small><span>${f[1]}</span></div>`).join('')}<div class="dv-sig">J. Ramirez</div><div class="dv-scan"></div></div><div class="dv-arrow">${svgIc('arrow')}</div><div class="dv-out"><div class="dv-oh">${agMark({ ic: 'scan' }, 'sm')}<b>Read by DocFlow Agent</b></div>${F.map((f, i) => `<div class="dv-o" style="--i:${i}"><small>${f[0]}</small><b>${f[1]}</b><i>✓</i></div>`).join('')}<div class="dv-ok">Filed to load L-48291 · billing packet ready</div></div></div>` };
       const quoteVis = () => `<div class="qv"><div class="qv-lane"><span class="mono">Spot tender · dry van</span><h3>Chicago, IL <span>→</span> Atlanta, GA</h3><small>716 miles · pickup tomorrow 07:00</small></div><div class="qv-bars">${[['Your lane history', '$2,580', 78], ['Market signal', '$2,690', 86], ['Contract floor', '$2,450', 64]].map((b, i) => `<div class="qv-b" style="--w:${b[2]}%;--i:${i}"><span>${b[0]}</span><i><em></em></i><b>${b[1]}</b></div>`).join('')}</div><div class="qv-res"><div><small>Quoted</small><b>$2,640</b></div><div><small>Carrier cost</small><b>$2,310</b></div><div><small>Margin</small><b class="ok">12.5%</b></div></div><div class="qv-ok">${svgIc('spark')} Quote sent in 45 seconds, inside margin policy</div></div>`;
       const carrierVis = () => { const C = [['Prairie Line Freight', 92, 'Booked'], ['Red River Transport', 88, ''], ['Bluegrass Haulers', 81, ''], ['Summit Carriers', 74, ''], ['Coastal Dry Van', 0, 'Not compliant']]; return `<div class="cv"><div class="cv-top"><span class="mono">Load L-50117 · Kansas City → Dallas</span><span class="live"><span class="pulse"></span>covering</span></div>${C.map((c, i) => `<div class="cv-r${c[1] ? '' : ' bad'}${c[2] === 'Booked' ? ' win' : ''}" style="--i:${i};--w:${c[1]}%"><span class="cv-rk">${i + 1}</span><b>${c[0]}</b><span class="cv-bar"><i></i></span><span class="cv-p">${c[1] ? c[1] + '% fit' : '—'}</span><span class="cv-s">${c[2] || 'Compliant'}</span></div>`).join('')}<div class="cv-sum">14 carriers ranked · 11 compliant · covered in 38 min</div></div><div class="cv-road">${truckBand()}</div>` };
-      const matchVis = () => { const R = [['Linehaul', '$2,200', 'Delivered 14:12', '$2,200', 0], ['Detention', 'Not approved', 'No wait logged', '$150', 1], ['Total', '$2,200', 'Signed, 22 of 22', '$2,350', 1]]; return `<div class="mv"><div class="mv-h"><span></span><span>Rate con</span><span>Signed POD</span><span>Carrier invoice</span></div>${R.map((r, i) => `<div class="mv-r${r[4] ? ' x' : ''}" style="--i:${i}"><b>${r[0]}</b><span data-l="Rate con">${r[1]}</span><span data-l="POD">${r[2]}</span><span data-l="Invoice">${r[3]} <em>${r[4] ? '✗' : '✓'}</em></span></div>`).join('')}<div class="mv-res"><span class="st hold">Held</span><div><b>+$150 detention not on the rate con</b><small>Routed to AP for review · INV-88412 · L-48291</small></div></div></div>` };
+      const matchVis = () => { const R = [['Linehaul', '$2,200', 'Delivered 18:12', '$2,200', 0], ['Detention', 'Not approved', 'No wait logged', '$150', 1], ['Total', '$2,200', 'Signed, 22 of 22', '$2,350', 1]]; return `<div class="mv"><div class="mv-h"><span></span><span>Rate con</span><span>Signed POD</span><span>Carrier invoice</span></div>${R.map((r, i) => `<div class="mv-r${r[4] ? ' x' : ''}" style="--i:${i}"><b>${r[0]}</b><span data-l="Rate con">${r[1]}</span><span data-l="POD">${r[2]}</span><span data-l="Invoice">${r[3]} <em>${r[4] ? '✗' : '✓'}</em></span></div>`).join('')}<div class="mv-res"><span class="st hold">Held</span><div><b>+$150 detention not on the rate con</b><small>Routed to AP for review · INV-88412 · L-48291</small></div></div></div>` };
       const chatVis = () => `<div class="call chatv"><div class="ch"><span class="av">${svgIc('chat')}</span><div><b>Chat Assistant</b><span>SMS · web chat · email</span></div></div><div class="msgs st-msgs">${[['c', 'Driver · SMS', 'Arrived at shipper, door 14.'], ['a', 'Agent', 'Thanks Marco. Checked in for L-48291 and the dock is notified. Load ready in about 20 min.'], ['c', 'Customer · chat', 'Can we move delivery to Thursday?'], ['a', 'Agent', 'Thursday 8 to 10 AM is open at Lone Star DC. Appointment and carrier updated.'], ['t', '', 'Appointment updated · TMS synced · no handoff needed']].map((m, i) => `<div class="mg ${m[0]}" style="animation-delay:${i * .5}s">${m[1] ? `<small>${m[1]}</small>` : ''}${m[2]}</div>`).join('')}</div></div>`;
       const customVis = () => `<div class="cu">${orbit('<span style="display:block;margin-bottom:4px;color:var(--blue2)">' + svgIc('puzzle') + '</span><b>Your agent</b><span>Claims intake</span>', [['Triggers', 'spark'], ['Knowledge', 'doc'], ['Guardrails', 'shield'], ['Approvals', 'eye'], ['Your systems', 'plug'], ['Traces', 'clock']])}</div>`;
       const AGX = {
-        'order-creator': { v: 'intake', pr: ['Tenders lost in the inbox', 'Shipper requests arrive as emails, PDFs and spreadsheets. Someone has to retype every one, and the one keyed in last is the one you lose.', 'Missed loads and lost revenue'], vt: 'Watch a rate con become a load', vs: 'One email in, one booked load out, with a single human approval along the way.', vis: () => runHTML() },
-        'document-reader': { v: 'settlement', pr: ['Billing stuck waiting on paperwork', 'A missing POD or an unreadable BOL holds the invoice. Teams dig through emails and phone photos to find it.', 'Cash tied up for days'], vt: 'From a phone photo to a filed document', vs: 'DocFlow Agent reads the page, checks every field and files it against the right load.', vis: docVis },
-        'rate-negotiator': { v: 'pricing', pr: ['Same lane, three different prices', 'Quotes depend on who is at the desk and what they remember about the lane. Slow answers lose the tender.', 'Margin leaks on every quote'], vt: 'A priced tender in under a minute', vs: 'Lane history, market signals and your margin rules, weighed on every quote.', vis: quoteVis },
-        'capacity-matcher': { v: 'linehaul', pr: ['Load boards need a full-time operator', 'Posting, refreshing and searching across boards takes hours every day, and good carriers get missed.', 'Hours of rep time, slower coverage'], vt: 'The right carrier, ranked and booked', vs: 'Every carrier scored on lane fit, history and compliance before anyone picks up a phone.', vis: carrierVis },
-        'invoice-processing': { v: 'guard', pr: ['Carrier invoices paid unchecked', 'Detention, lumper and accessorial charges that were never approved slip through and get paid.', 'Overpayments and disputes'], vt: 'Three documents. One honest invoice.', vs: 'Every carrier bill is matched against the rate con and the signed POD before it is paid.', vis: matchVis },
-        'shipment-tracking': { v: 'linehaul', pr: ['“Where’s my load?” all day', 'Customers call reps, reps call carriers, and delays surface after the delivery window is already missed.', 'Service teams buried in calls'], vt: 'Every load, every mile, every stage', vs: 'Loads, stops, carriers and drivers on one live model, with delays predicted before they happen.', vis: trackVis },
-        'voice-assistant': { v: 'voice', pr: ['Phones that never stop ringing', 'Carrier offers, driver check calls and customer questions eat the day, and after-hours calls go to voicemail.', 'Missed coverage, slow answers'], vt: 'Listen in on a booking call', vs: 'The Voice Agent negotiates inside your limits and writes the outcome back to your TMS.', vis: () => callHTML() },
-        'messaging-assistant': { v: 'voice', pr: ['Every channel, all at once', 'Drivers text, customers chat and carriers email, and each message waits for a free coordinator.', 'Slow replies, lost context'], vt: 'Answers with the full picture', vs: 'The Chat Assistant knows the load, the customer and your rules, and acts on them.', vis: chatVis },
-        'portal-navigator': { v: 'engineering', pr: ['Swivel-chair portal work', 'Teams log in to dozens of shipper and carrier portals with no API, just to pull tenders and upload documents.', 'Hours of clicks, missed tenders'], vt: 'Every click, traced', vs: 'Portal work runs on schedule, and every action lands in one activity stream.', vis: () => tickHTML() },
-        'custom-agent': { v: 'engineering', pr: ['The process no software fits', 'Every operation has a workflow that off-the-shelf tools ignore, so it stays manual.', 'Manual work that never goes away'], vt: 'Built from the same building blocks', vs: 'Your agent shares the triggers, knowledge, guardrails and traces the rest of the fleet runs on.', vis: customVis }
+        'order-creator': { v: 'agent-mail2order', pr: ['Tenders lost in the inbox', 'Shipper requests arrive as emails, PDFs and spreadsheets. Someone has to retype every one, and the one keyed in last is the one you lose.', 'Missed loads and lost revenue'], vt: 'Watch a rate con become a load', vs: 'One email in, one booked load out, with a single human approval along the way.', vis: () => runHTML() },
+        'document-reader': { v: 'agent-docflow', pr: ['Billing stuck waiting on paperwork', 'A missing POD or an unreadable BOL holds the invoice. Teams dig through emails and phone photos to find it.', 'Cash tied up for days'], vt: 'From a phone photo to a filed document', vs: 'DocFlow Agent reads the page, checks every field and files it against the right load.', vis: docVis },
+        'rate-negotiator': { v: 'agent-pricing', pr: ['Same lane, three different prices', 'Quotes depend on who is at the desk and what they remember about the lane. Slow answers lose the tender.', 'Margin leaks on every quote'], vt: 'A priced tender in under a minute', vs: 'Lane history, market signals and your margin rules, weighed on every quote.', vis: quoteVis },
+        'capacity-matcher': { v: 'agent-loadflow', pr: ['Load boards need a full-time operator', 'Posting, refreshing and searching across boards takes hours every day, and good carriers get missed.', 'Hours of rep time, slower coverage'], vt: 'The right carrier, ranked and booked', vs: 'Every carrier scored on lane fit, history and compliance before anyone picks up a phone.', vis: carrierVis },
+        'invoice-processing': { v: 'agent-invoiceflow', pr: ['Carrier invoices paid unchecked', 'Detention, lumper and accessorial charges that were never approved slip through and get paid.', 'Overpayments and disputes'], vt: 'Three documents. One honest invoice.', vs: 'Every carrier bill is matched against the rate con and the signed POD before it is paid.', vis: matchVis },
+        'shipment-tracking': { v: 'agent-trackflow', pr: ['“Where’s my load?” all day', 'Customers call reps, reps call carriers, and delays surface after the delivery window is already missed.', 'Service teams buried in calls'], vt: 'Every load, every mile, every stage', vs: 'Loads, stops, carriers and drivers on one live model, with delays predicted before they happen.', vis: trackVis },
+        'voice-assistant': { v: 'agent-voice', pr: ['Phones that never stop ringing', 'Carrier offers, driver check calls and customer questions eat the day, and after-hours calls go to voicemail.', 'Missed coverage, slow answers'], vt: 'Listen in on a booking call', vs: 'The Voice Agent negotiates inside your limits and writes the outcome back to your TMS.', vis: () => callHTML() },
+        'messaging-assistant': { v: 'agent-chat', pr: ['Every channel, all at once', 'Drivers text, customers chat and carriers email, and each message waits for a free coordinator.', 'Slow replies, lost context'], vt: 'Answers with the full picture', vs: 'The Chat Assistant knows the load, the customer and your rules, and acts on them.', vis: chatVis },
+        'portal-navigator': { v: 'agent-rpa', pr: ['Swivel-chair portal work', 'Teams log in to dozens of shipper and carrier portals with no API, just to pull tenders and upload documents.', 'Hours of clicks, missed tenders'], vt: 'Every click, traced', vs: 'Portal work runs on schedule, and every action lands in one activity stream.', vis: () => tickHTML() },
+        'custom-agent': { v: 'agent-custom', pr: ['The process no software fits', 'Every operation has a workflow that off-the-shelf tools ignore, so it stays manual.', 'Manual work that never goes away'], vt: 'Built from the same building blocks', vs: 'Your agent shares the triggers, knowledge, guardrails and traces the rest of the fleet runs on.', vis: customVis }
       };
 
       /* ---------- pages ---------- */
@@ -657,21 +866,68 @@ ${mfLine('Software promised better freight operations.', 'big')}
       /* home section behaviours, started once the home body exists */
       /* section behaviours, run for the home body and for every routed page */
       const storyFx = root => {
-        const st = root.querySelector('.story'); if (!st) return;
-        const vs = [...st.querySelectorAll('video.sv')], cs = [...st.querySelectorAll('.sc')], ds = [...st.querySelectorAll('.story-dots i')], hud = st.querySelector('#shud'), tm = st.querySelector('#stime');
-        let cur = 0, inView = false;
-        const set = i => {
-          cur = i; cs.forEach((c, k) => c.classList.toggle('on', k === i)); ds.forEach((d, k) => d.classList.toggle('on', k === i));
-          vs.forEach((v, k) => { v.classList.toggle('on', k === i); if (k === i && inView) playV(v); else v.pause() });
-          if (vs[i + 1]) loadV(vs[i + 1]);
-          hud.textContent = STORY[i][6]; tm.textContent = STORY[i][1];
+        const st=root.querySelector('.story');if(!st||st.dataset.filmReady)return;st.dataset.filmReady='1';
+        const stage=st.querySelector('.story-stage'),frame=st.querySelector('.story-frame');
+        const cs=[...st.querySelectorAll('.sc')],ds=[...st.querySelectorAll('.story-dots i')],tm=st.querySelector('#stime'),hud=st.querySelector('#shud'),p=st.querySelector('#storyProduct'),steps=[...st.querySelectorAll('.sp-progress i')];
+        const media=[...frame.querySelectorAll('.story-media')],vs=media.map(m=>m.querySelector('video'));
+        if(vs.length!==cs.length||!p)return;
+        const panels=[
+          ['Mail2Order','Email → structured load','<div class="sp-row"><span class="sp-icon">↳</span><span>Order received <small>Attachment processed</small></span><b>✓</b></div><div class="sp-row"><span class="sp-icon">▤</span><span>Load L-48291 <small>Kansas City → Dallas</small></span><b>✓</b></div>'],
+          ['Intelligent Pricing','Quote confirmed','<div class="sp-row"><span>Lane history <small>Margin rule applied</small></span><b>12%</b></div><div class="sp-result"><span>Quote sent</span><strong>45 s</strong></div>'],
+          ['LoadFlow + Voice','Carrier booked','<div class="sp-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sp-row"><span>Compliant carrier <small>Voice booking confirmed</small></span><b>$2,200</b></div>'],
+          ['Guardrail Engine','Human approval','<div class="sp-row"><span>Exception review <small>Operations authorization</small></span><b>✓</b></div><div class="sp-result"><span>Approved</span><strong>1 tap</strong></div>'],
+          ['TrackFlow + DocFlow','Delivery confirmed','<div class="sp-route"><span>Kansas City</span><i></i><span>Dallas</span></div><div class="sp-row"><span>Signed proof of delivery <small>Matched to L-48291</small></span><b>✓</b></div>'],
+          ['InvoiceFlow','Invoice sent · same day','<div class="sp-row"><span>Carrier bill audited <small>Overcharge identified</small></span><b>$150</b></div><div class="sp-result"><span>Invoice sent</span><strong>✓</strong></div>']
+        ];
+        let cur=-1,inView=false,raf=0;
+        const show=i=>{
+          if(i===cur)return;
+          cur=i;frame.dataset.chapter=String(i);
+          // Switch the visual, timestamp, chapter, and product panel in a single task.
+          // Each chapter owns a separate source. No media-time seeking or carry-over is possible.
+          vs.forEach((v,k)=>{if(k!==i)v.pause();media[k].classList.toggle('on',k===i);});
+          cs.forEach((c,k)=>c.classList.toggle('on',k===i));ds.forEach((d,k)=>d.classList.toggle('on',k===i));
+          flipTo(tm,STORY[i][1]);hud.textContent=STORY[i][6];
+          p.innerHTML='<div class="sp-agent">'+panels[i][0]+'</div><div class="sp-title">'+panels[i][1]+'</div>'+panels[i][2];
+          steps.forEach((e,k)=>{e.classList.toggle('done',k<i);e.classList.toggle('current',k===i)});
+          const card=p.closest('.story-product');
+          card.classList.remove('sp-pop');void card.offsetWidth;card.classList.add('sp-pop');
+          card.querySelector('.sp-demo').textContent='STEP '+String(i+1).padStart(2,'0')+' / 06';
         };
-        new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView) set(cur); else vs.forEach(v => v.pause()) }, { rootMargin: '100px 0px' }).observe(st);
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(+e.target.dataset.i) }), { rootMargin: '-48% 0px -48% 0px' });
-        cs.forEach(c => io.observe(c));
+        const pauseAll=()=>{vs.forEach(v=>v.pause())};
+        const playActive=()=>{
+          if(RM||!inView||document.hidden||cur<0)return;
+          const i=cur,v=vs[i];
+          if(v.ended)return; // One play per chapter: hold its final frame rather than replay.
+          if(!v.hasAttribute('src')){v.preload='auto';v.src=mediaURL(v);v.load()}
+          if(!v.paused)return;
+          const promise=v.play();
+          if(promise)promise.then(()=>{if(cur!==i||document.hidden||!inView)v.pause()}).catch(()=>{});
+        };
+        vs.forEach((v,i)=>{
+          v.loop=false;v.muted=true;
+          v.addEventListener('playing',()=>{if(cur!==i||!inView||document.hidden)v.pause();else media[i].classList.add('decoded')});
+          v.addEventListener('loadeddata',()=>media[i].classList.add('decoded'));
+          v.addEventListener('error',()=>media[i].classList.remove('decoded'));
+        });
+        const update=()=>{
+          raf=0;if(!inView||!st.isConnected||document.hidden)return;
+          const vh=innerHeight, line=matchMedia('(max-width:900px)').matches?Math.min(vh*.88,Math.max(vh*.55,stage.getBoundingClientRect().bottom+(vh-stage.getBoundingClientRect().bottom)*.45)):vh*.52;
+          const r=cs.map(c=>c.getBoundingClientRect());
+          // A deterministic scroll boundary: choose the chapter whose top has passed the focus line.
+          // Small hysteresis avoids flicker at a boundary; rapid scrolling selects the final visible chapter.
+          let i=0;for(let k=1;k<r.length;k++){const threshold=line+(k<=cur?18:-18);if(r[k].top<=threshold)i=k;}
+          show(i);playActive();
+        };
+        const schedule=()=>{if(inView&&!raf)raf=requestAnimationFrame(update)};
+        show(0);
+        new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView)schedule();else pauseAll()},{rootMargin:'0px',threshold:.03}).observe(stage);
+        addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
+        document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAll();else schedule()});
+
       };
       const fx = root => {
-        if (!root) return; reveal(root); watchV(root); storyFx(root);
+        if (!root) return; reveal(root); watchV(root); storyFx(root); fleetFx(root);
         const of = root.querySelector('.ofl'); if (of && !RM) {
           const seq = [0, 1, 2, 3, 6, 4, 5]; let k = 0;
           const t = setInterval(() => { if (!of.isConnected) { clearInterval(t); return } const cur = seq[k]; of.querySelectorAll('.ofl-n').forEach(n => { const d = +n.dataset.k; n.classList.toggle('on', d === cur); n.classList.toggle('done', seq.indexOf(d) < k && d !== cur) }); k = (k + 1) % (seq.length + 2) }, 1200)
@@ -718,7 +974,7 @@ ${mfLine('Software promised better freight operations.', 'big')}
         const stk = root.querySelector('#istack'); if (stk && !RM) { const rows = [...stk.querySelectorAll('.istack-row')]; let cur = 0, tm = null; const set = k => { cur = k; rows.forEach((r, i) => r.classList.toggle('on', i === k)) }; const start = () => { if (!tm) tm = setInterval(() => { if (!stk.isConnected) { clearInterval(tm); return } set((cur + 1) % rows.length) }, 2200) }; const stop = () => { clearInterval(tm); tm = null }; rows.forEach((r, i) => r.addEventListener('mouseenter', () => { stop(); set(i) })); stk.addEventListener('mouseleave', start); start() }
       };
       document.addEventListener('click', e => { const b = e.target.closest('[data-scroll]'); if (b) { const t = document.getElementById(b.dataset.scroll); if (t) t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }) } });
-      { const hv = document.querySelector('.hvid'); if (hv && RM) hv.pause() }
+      { const hv = document.querySelector('.hvid'); if(hv) watchV(document.querySelector('.hero')); }
       { const hd = $('.hd'); let ly = scrollY;
         addEventListener('scroll', () => { const y = scrollY, b = document.querySelector('.burger'); if (b?.open || hd.matches(':hover') || hd.matches(':focus-within')) { ly = y; hd.classList.remove('hide'); return } if (y < 120) hd.classList.remove('hide'); else if (y > ly + 6) hd.classList.add('hide'); else if (y < ly - 6) hd.classList.remove('hide'); if (Math.abs(y - ly) > 6) ly = y }, { passive: true });
         hd.addEventListener('focusin', () => hd.classList.remove('hide')) }

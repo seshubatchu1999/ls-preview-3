@@ -1,0 +1,116 @@
+{
+  "agents": [
+    {
+      "name": "Mail2Order Agent",
+      "route": "order-creator",
+      "video": "refresh/agent-mail2order.mp4"
+    },
+    {
+      "name": "DocFlow Agent",
+      "route": "document-reader",
+      "video": "refresh/agent-docflow.mp4"
+    },
+    {
+      "name": "Intelligent Pricing Engine",
+      "route": "rate-negotiator",
+      "video": "refresh/agent-pricing.mp4"
+    },
+    {
+      "name": "LoadFlow Agent",
+      "route": "capacity-matcher",
+      "video": "refresh/agent-loadflow.mp4"
+    },
+    {
+      "name": "InvoiceFlow Agent",
+      "route": "invoice-processing",
+      "video": "refresh/agent-invoiceflow.mp4"
+    },
+    {
+      "name": "TrackFlow Agent",
+      "route": "shipment-tracking",
+      "video": "refresh/agent-trackflow.mp4"
+    },
+    {
+      "name": "Voice Agent",
+      "route": "voice-assistant",
+      "video": "refresh/agent-voice.mp4"
+    },
+    {
+      "name": "Chat Assistant",
+      "route": "messaging-assistant",
+      "video": "refresh/agent-chat.mp4"
+    },
+    {
+      "name": "RPA and Workflow Automation",
+      "route": "portal-navigator",
+      "video": "refresh/agent-rpa.mp4"
+    },
+    {
+      "name": "Custom Agentic AI",
+      "route": "custom-agent",
+      "video": "refresh/agent-custom.mp4"
+    }
+  ],
+  "assetMarkupCheck": "pass",
+  "selectionSimulation": "pass",
+  "offscreenPauseResume": "pass",
+  "timeline": [
+    "08:58:00",
+    "08:58:45",
+    "09:05:00",
+    "09:09:00",
+    "18:12:00",
+    "18:20:00"
+  ],
+  "storyScrollSimulation": "pass: forward, rapid backwards, skip ahead; source, clock, workflow overlay, status and active dot agree; ended media does not restart",
+  "agentLayout": "Original compact roster; 100% video-layer opacity with a single directional gradient; clear video on right, dark readable text protected on left; instant selected-panel switch.",
+  "decodedMP4s": 42,
+  "stockSource": "Original stock archives (chapters 1,2,4 and existing agent library); new non-AI stock 1774864, 478960, 2787996 (chapters 3,5,6).",
+  "browserDeviceTesting": "Real headless Chromium rendering and playback at desktop 1440x900, large-screen 1920x1080, and mobile touch emulation 390x844. No physical device or Safari browser test.",
+  "newGenerationCredits": 0,
+  "browserChecks": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "agentSelections": 10,
+      "agentClipsPlaying": 10,
+      "agentPanelCount": 1,
+      "storyScrollStates": 8,
+      "storyTimestampsSynchronized": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "agentSelections": 10,
+      "agentClipsPlaying": 10,
+      "agentPanelCount": 1,
+      "storyScrollStates": 8,
+      "storyTimestampsSynchronized": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "agentSelections": 10,
+      "agentClipsPlaying": 10,
+      "agentPanelCount": 1,
+      "storyScrollStates": 8,
+      "storyTimestampsSynchronized": true,
+      "horizontalOverflow": 0
+    }
+  ],
+  "pageErrors": [],
+  "stockCreditCatalogQuote": 900,
+  "verifiedCreditBalanceBeforeAfter": [
+    31441,
+    31441
+  ],
+  "finalPlacementRetest": "Passed at 1440x900 and 390x844: screenshots of revised agent gradient and chapter 3/4 card placement; confirmed left/right placement."
+}
