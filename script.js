@@ -607,9 +607,9 @@ ${inner ? `<div class="spin rev">${inner.map((e, i) => { const a = (i * 360 / in
           initials: 'DB',
           pull: 'We place a great deal of trust in them, and they continue to earn it.',
           paragraphs: [
-            "We've worked with the team at Logistics Studio/Imaginnovate for over two and a half years, using their Technical Business Analysts and Engineers to supplement the Echo Integrations team. They ramped up quickly, learning our unique systems and processes so they could meet our growing needs.",
+            "We've worked with the team at Logistics Studio for over two and a half years, using their Technical Business Analysts and Engineers to supplement the Echo Integrations team. They ramped up quickly, learning our unique systems and processes so they could meet our growing needs.",
             "Over that time, I've found them to be not only skilled in EDI and integrations, but also dedicated to delivering quality work and eager to learn and grow. Beyond being technically capable and efficient, they've meshed well with the rest of the Integrations team, our account teams, and the clients we integrate with, which is a huge benefit. We place a great deal of trust in them, and they continue to earn it.",
-            "It's been a pleasure to work with the team at Logistics Studio/Imaginnovate, and I look forward to our continued relationship."
+            "It's been a pleasure to work with the team at Logistics Studio, and I look forward to our continued relationship."
           ]
         },
         {
@@ -622,17 +622,14 @@ ${inner ? `<div class="spin rev">${inner.map((e, i) => { const a = (i * 360 / in
           initials: 'L',
           pull: 'They deliver what they say they will and when.',
           paragraphs: [
-            "The team at Imaginnovate is extremely knowledgeable in freight and logistics and respective workflow processes. Their input within the development process has been invaluable to and helpful in keeping the timelines on track and on budget. Another overlooked element is the consistency of the team that has a deep understanding of my vision and executes efficiently.",
+            "The team at Logistics Studio is extremely knowledgeable in freight and logistics and respective workflow processes. Their input within the development process has been invaluable to and helpful in keeping the timelines on track and on budget. Another overlooked element is the consistency of the team that has a deep understanding of my vision and executes efficiently.",
             "My team is easy to work with and fantastic in their technical capabilities, and they deliver what they say they will and when. The reliability of their deliverables allows me to plan other elements of the business more effectively. I'm lucky to get to work with them."
           ]
         }
       ];
       const renderTBody = t => `<p>${t.paragraphs[0]}</p>${t.paragraphs.length > 1 ? `<div class="tfeat-extra" hidden>${t.paragraphs.slice(1).map(p => `<p>${p}</p>`).join('')}</div>` : ''}`;
-      const renderTAside = t => `<span class="tfeat-av" aria-hidden="true">${t.initials}</span><div class="tfeat-person"><strong>${t.name}</strong>${t.role ? `<span class="tfeat-role">${t.role}</span>` : ''}</div>`;
-      const testimonialsHTML = () => {
-        const t = TESTIMONIALS[0];
-        return `<section class="band testimonials" aria-label="Client testimonials"><div class="wrap"><div class="hd2 t-hd"><span class="mono">Client testimonials</span><h2 style="margin-top:10px">Trusted by freight &amp; <span>engineering leaders</span></h2></div><div class="tfeat-wrap"><div class="tfeat-tabs" role="tablist" aria-label="Select client testimonial">${TESTIMONIALS.map((item, i) => `<button type="button" id="ttab-${item.id}" class="tfeat-tab${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" aria-controls="tpanel-active" tabindex="${i === 0 ? '0' : '-1'}" data-ti="${i}"><span class="tfeat-tab-n">${item.name}</span>${item.company ? `<span class="tfeat-tab-c">${item.company}</span>` : ''}</button>`).join('')}</div><div id="tpanel-active" class="tfeat card" role="tabpanel" aria-labelledby="ttab-${t.id}" data-idx="0"><aside class="tfeat-aside">${renderTAside(t)}</aside><div class="tfeat-main"><div class="tfeat-qblock"><p class="tfeat-pull">${t.pull}</p><blockquote class="tfeat-body">${renderTBody(t)}</blockquote></div>${t.paragraphs.length > 1 ? `<button type="button" class="tfeat-more" aria-expanded="false">Read more</button>` : ''}</div></div></div></div></section>`;
-      };
+      const renderTAside = t => `<div class="tfeat-person"><strong>${t.name}</strong>${t.role || t.company ? `<span class="tfeat-role">${t.role}${t.role && t.company ? ', ' : ''}${t.company}</span>` : ''}</div>`;
+      const testimonialsHTML = () => `<section class="band testimonials" aria-label="Client testimonials"><div class="wrap"><div class="hd2 t-hd"><h2>True Topline &amp; <span>Bottomline Impact</span></h2></div><div class="tfeat-wrap" role="region" aria-roledescription="carousel" aria-label="Client testimonials" data-idx="0"><div class="tfeat-viewport"><div class="tfeat-track">${TESTIMONIALS.map((t, i) => `<article class="tfeat card${i === 0 ? ' on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${TESTIMONIALS.length}: ${t.name}"><aside class="tfeat-aside">${renderTAside(t)}</aside><div class="tfeat-main"><div class="tfeat-qblock"><p class="tfeat-pull">${t.pull}</p><blockquote class="tfeat-body">${renderTBody(t)}</blockquote></div>${t.paragraphs.length > 1 ? `<button type="button" class="tfeat-more" aria-expanded="false">Read more</button>` : ''}</div></article>`).join('')}</div></div><div class="tfeat-dots" role="tablist" aria-label="Choose a testimonial">${TESTIMONIALS.map((t, i) => `<button type="button" class="tfeat-dot${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" aria-label="${t.name}" data-ti="${i}"></button>`).join('')}</div></div></div></section>`;
       const homeRest = () => testimonialsHTML()
         + `<section class="band prob2"><div class="wrap prob2-in"><div class="prob2-media">${vid('problem', 'pv')}<div class="prob2-cap"><span class="mono">Monday, 8:00 AM</span><b>Every load still starts with someone retyping an email.</b></div></div><div><span class="mono">The problem</span><h2 class="h2l" style="margin-top:10px">Logistics ops is drowning<br>in manual work</h2><p class="lead mute">Tenders, quotes, invoices and PODs still arrive as emails and PDFs. People key them in by hand before anything moves.</p><div class="prob2-list">${PROB.map((p, i) => `<div class="pb"><span class="pb-i">${svgIc(p[2])}</span><div><b>${p[0]}</b><span class="pb-c"><em>Impact</em>${p[1]}</span></div></div>`).join('')}</div></div></div></section>`
         + storyHTML()
@@ -967,42 +964,46 @@ ${mfLine('Software promised better freight operations.', 'big')}
       const fx = root => {
         if (!root) return; reveal(root); watchV(root); storyFx(root); fleetFx(root);
         const tw = root.querySelector('.tfeat-wrap'); if (tw) {
-          const tf = tw.querySelector('.tfeat'), aside = tf.querySelector('.tfeat-aside'), main = tf.querySelector('.tfeat-main'), tabs = [...tw.querySelectorAll('.tfeat-tab')];
-          const bindMore = () => {
-            const btn = main.querySelector('.tfeat-more'), extra = main.querySelector('.tfeat-extra');
-            if (btn && extra) btn.addEventListener('click', () => {
+          const vp = tw.querySelector('.tfeat-viewport'), track = tw.querySelector('.tfeat-track'), slides = [...tw.querySelectorAll('.tfeat')], dots = [...tw.querySelectorAll('.tfeat-dot')];
+          let cur = 0, timer = 0, paused = false, sx = 0;
+          const total = dots.length;
+          const go = idx => {
+            cur = (idx + total) % total;
+            tw.dataset.idx = cur;
+            track.style.transform = `translate3d(-${cur * 100}%, 0, 0)`;
+            slides.forEach((s, i) => s.classList.toggle('on', i === cur));
+            dots.forEach((d, i) => { const on = i === cur; d.classList.toggle('on', on); d.setAttribute('aria-selected', on); });
+          };
+          const stop = () => { clearInterval(timer); timer = 0; };
+          const start = () => {
+            stop();
+            if (paused || document.hidden || tw.querySelector('.tfeat-more[aria-expanded="true"]')) return;
+            timer = setInterval(() => { if (!tw.isConnected) { stop(); return; } go(cur + 1); }, 6500);
+          };
+          tw.querySelectorAll('.tfeat-more').forEach(btn => {
+            const extra = btn.previousElementSibling.querySelector('.tfeat-extra');
+            if (extra) btn.addEventListener('click', () => {
               const open = extra.hidden;
               extra.hidden = !open;
               btn.setAttribute('aria-expanded', open);
               btn.textContent = open ? 'Show less' : 'Read more';
-            });
-          };
-          const selectTab = idx => {
-            if (idx === +tf.dataset.idx) return;
-            tf.dataset.idx = idx;
-            const t = TESTIMONIALS[idx];
-            tabs.forEach((b, i) => { const on = i === idx; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-            tf.setAttribute('aria-labelledby', `ttab-${t.id}`);
-            tf.classList.add('fading');
-            setTimeout(() => {
-              aside.innerHTML = renderTAside(t);
-              main.innerHTML = `<div class="tfeat-qblock"><p class="tfeat-pull">${t.pull}</p><blockquote class="tfeat-body">${renderTBody(t)}</blockquote></div>${t.paragraphs.length > 1 ? `<button type="button" class="tfeat-more" aria-expanded="false">Read more</button>` : ''}`;
-              bindMore();
-              tf.classList.remove('fading');
-            }, RM ? 0 : 180);
-          };
-          bindMore();
-          tabs.forEach((btn, i) => {
-            btn.addEventListener('click', () => selectTab(i));
-            btn.addEventListener('keydown', e => {
-              if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-                e.preventDefault();
-                const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-                tabs[next].focus();
-                selectTab(next);
-              }
+              if (open) stop(); else start();
             });
           });
+          dots.forEach((d, i) => d.addEventListener('click', () => { go(i); start(); }));
+          tw.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); start(); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); start(); }
+          });
+          vp.addEventListener('pointerenter', () => { paused = true; stop(); });
+          vp.addEventListener('pointerleave', () => { paused = false; start(); });
+          document.addEventListener('visibilitychange', () => { if (!tw.isConnected) return; if (document.hidden) stop(); else start(); });
+          vp.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+          vp.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - sx;
+            if (Math.abs(dx) > 45) { go(cur + (dx < 0 ? 1 : -1)); start(); }
+          }, { passive: true });
+          start();
         }
         const of = root.querySelector('.ofl'); if (of && !RM) {
           const seq = [0, 1, 2, 3, 6, 4, 5]; let k = 0;
