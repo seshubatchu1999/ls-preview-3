@@ -596,7 +596,45 @@ ${inner ? `<div class="spin rev">${inner.map((e, i) => { const a = (i * 360 / in
         new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)activate();else{clear();if(state){state.visible=false;stopLoop(state)}}},{threshold:.12}).observe(box.querySelector('.spot-stage'));
         document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();if(state)stopLoop(state)}else if(visible){if(state)state.visible=true;activate()}});
       };
-      const homeRest = () => `<section class="band prob2"><div class="wrap prob2-in"><div class="prob2-media">${vid('problem', 'pv')}<div class="prob2-cap"><span class="mono">Monday, 8:00 AM</span><b>Every load still starts with someone retyping an email.</b></div></div><div><span class="mono">The problem</span><h2 class="h2l" style="margin-top:10px">Logistics ops is drowning<br>in manual work</h2><p class="lead mute">Tenders, quotes, invoices and PODs still arrive as emails and PDFs. People key them in by hand before anything moves.</p><div class="prob2-list">${PROB.map((p, i) => `<div class="pb"><span class="pb-i">${svgIc(p[2])}</span><div><b>${p[0]}</b><span class="pb-c"><em>Impact</em>${p[1]}</span></div></div>`).join('')}</div></div></div></section>`
+      const TESTIMONIALS = [
+        {
+          id: 'dave-berg',
+          name: 'Dave Berg',
+          role: 'Integrations Manager',
+          company: 'Echo Global Logistics',
+          logo: 'assets/partners/echo-global-logistics.png',
+          badge: 'Echo Integrations · 2.5+ yr partnership',
+          initials: 'DB',
+          pull: 'We place a great deal of trust in them, and they continue to earn it.',
+          paragraphs: [
+            "We've worked with the team at Logistics Studio/Imaginnovate for over two and a half years, using their Technical Business Analysts and Engineers to supplement the Echo Integrations team. They ramped up quickly, learning our unique systems and processes so they could meet our growing needs.",
+            "Over that time, I've found them to be not only skilled in EDI and integrations, but also dedicated to delivering quality work and eager to learn and grow. Beyond being technically capable and efficient, they've meshed well with the rest of the Integrations team, our account teams, and the clients we integrate with, which is a huge benefit. We place a great deal of trust in them, and they continue to earn it.",
+            "It's been a pleasure to work with the team at Logistics Studio/Imaginnovate, and I look forward to our continued relationship."
+          ]
+        },
+        {
+          id: 'lance',
+          name: 'Lance',
+          role: 'Co-founder / CEO',
+          company: 'Freight Facts',
+          logo: '',
+          badge: 'Freight Facts',
+          initials: 'L',
+          pull: 'They deliver what they say they will and when.',
+          paragraphs: [
+            "The team at Imaginnovate is extremely knowledgeable in freight and logistics and respective workflow processes. Their input within the development process has been invaluable to and helpful in keeping the timelines on track and on budget. Another overlooked element is the consistency of the team that has a deep understanding of my vision and executes efficiently.",
+            "My team is easy to work with and fantastic in their technical capabilities, and they deliver what they say they will and when. The reliability of their deliverables allows me to plan other elements of the business more effectively. I'm lucky to get to work with them."
+          ]
+        }
+      ];
+      const renderTBody = t => `<p>${t.paragraphs[0]}</p>${t.paragraphs.length > 1 ? `<div class="tfeat-extra" hidden>${t.paragraphs.slice(1).map(p => `<p>${p}</p>`).join('')}</div>` : ''}`;
+      const renderTAside = t => `<span class="tfeat-av" aria-hidden="true">${t.initials}</span><div class="tfeat-person"><strong>${t.name}</strong>${t.role ? `<span class="tfeat-role">${t.role}</span>` : ''}</div>`;
+      const testimonialsHTML = () => {
+        const t = TESTIMONIALS[0];
+        return `<section class="band testimonials" aria-label="Client testimonials"><div class="wrap"><div class="hd2 t-hd"><span class="mono">Client testimonials</span><h2 style="margin-top:10px">Trusted by freight &amp; <span>engineering leaders</span></h2></div><div class="tfeat-wrap"><div class="tfeat-tabs" role="tablist" aria-label="Select client testimonial">${TESTIMONIALS.map((item, i) => `<button type="button" id="ttab-${item.id}" class="tfeat-tab${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" aria-controls="tpanel-active" tabindex="${i === 0 ? '0' : '-1'}" data-ti="${i}"><span class="tfeat-tab-n">${item.name}</span>${item.company ? `<span class="tfeat-tab-c">${item.company}</span>` : ''}</button>`).join('')}</div><div id="tpanel-active" class="tfeat card" role="tabpanel" aria-labelledby="ttab-${t.id}" data-idx="0"><aside class="tfeat-aside">${renderTAside(t)}</aside><div class="tfeat-main"><div class="tfeat-qblock"><p class="tfeat-pull">${t.pull}</p><blockquote class="tfeat-body">${renderTBody(t)}</blockquote></div>${t.paragraphs.length > 1 ? `<button type="button" class="tfeat-more" aria-expanded="false">Read more</button>` : ''}</div></div></div></div></section>`;
+      };
+      const homeRest = () => testimonialsHTML()
+        + `<section class="band prob2"><div class="wrap prob2-in"><div class="prob2-media">${vid('problem', 'pv')}<div class="prob2-cap"><span class="mono">Monday, 8:00 AM</span><b>Every load still starts with someone retyping an email.</b></div></div><div><span class="mono">The problem</span><h2 class="h2l" style="margin-top:10px">Logistics ops is drowning<br>in manual work</h2><p class="lead mute">Tenders, quotes, invoices and PODs still arrive as emails and PDFs. People key them in by hand before anything moves.</p><div class="prob2-list">${PROB.map((p, i) => `<div class="pb"><span class="pb-i">${svgIc(p[2])}</span><div><b>${p[0]}</b><span class="pb-c"><em>Impact</em>${p[1]}</span></div></div>`).join('')}</div></div></div></section>`
         + storyHTML()
         + `<section class="band alt orch"><div class="wrap"><div class="hd2"><span class="mono">Orchestration</span><h2 style="margin-top:10px">Logistics Studio Orchestrates Every Workflow</h2><p class="lead mute">Agents hand work to each other like a well-run team. You set the rules, and people step in only where it counts.</p></div>${oflHTML()}${oflFeat()}</div></section>`
         + `<section class="band fleet3"><div class="wrap"><div class="hd2 fleet3-hd"><span class="mono">The agent fleet</span><h2 style="margin-top:10px">Ten agents. One shared mission.</h2><p class="lead mute">Each one owns a job your team does by hand today.</p></div>${fleetRoster()}<p class="fleet3-all"><a class="btn s ar" href="#agents">Compare all agents${AR}</a></p></div></section>`
@@ -928,6 +966,44 @@ ${mfLine('Software promised better freight operations.', 'big')}
       };
       const fx = root => {
         if (!root) return; reveal(root); watchV(root); storyFx(root); fleetFx(root);
+        const tw = root.querySelector('.tfeat-wrap'); if (tw) {
+          const tf = tw.querySelector('.tfeat'), aside = tf.querySelector('.tfeat-aside'), main = tf.querySelector('.tfeat-main'), tabs = [...tw.querySelectorAll('.tfeat-tab')];
+          const bindMore = () => {
+            const btn = main.querySelector('.tfeat-more'), extra = main.querySelector('.tfeat-extra');
+            if (btn && extra) btn.addEventListener('click', () => {
+              const open = extra.hidden;
+              extra.hidden = !open;
+              btn.setAttribute('aria-expanded', open);
+              btn.textContent = open ? 'Show less' : 'Read more';
+            });
+          };
+          const selectTab = idx => {
+            if (idx === +tf.dataset.idx) return;
+            tf.dataset.idx = idx;
+            const t = TESTIMONIALS[idx];
+            tabs.forEach((b, i) => { const on = i === idx; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+            tf.setAttribute('aria-labelledby', `ttab-${t.id}`);
+            tf.classList.add('fading');
+            setTimeout(() => {
+              aside.innerHTML = renderTAside(t);
+              main.innerHTML = `<div class="tfeat-qblock"><p class="tfeat-pull">${t.pull}</p><blockquote class="tfeat-body">${renderTBody(t)}</blockquote></div>${t.paragraphs.length > 1 ? `<button type="button" class="tfeat-more" aria-expanded="false">Read more</button>` : ''}`;
+              bindMore();
+              tf.classList.remove('fading');
+            }, RM ? 0 : 180);
+          };
+          bindMore();
+          tabs.forEach((btn, i) => {
+            btn.addEventListener('click', () => selectTab(i));
+            btn.addEventListener('keydown', e => {
+              if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+                tabs[next].focus();
+                selectTab(next);
+              }
+            });
+          });
+        }
         const of = root.querySelector('.ofl'); if (of && !RM) {
           const seq = [0, 1, 2, 3, 6, 4, 5]; let k = 0;
           const t = setInterval(() => { if (!of.isConnected) { clearInterval(t); return } const cur = seq[k]; of.querySelectorAll('.ofl-n').forEach(n => { const d = +n.dataset.k; n.classList.toggle('on', d === cur); n.classList.toggle('done', seq.indexOf(d) < k && d !== cur) }); k = (k + 1) % (seq.length + 2) }, 1200)
