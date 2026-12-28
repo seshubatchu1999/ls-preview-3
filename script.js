@@ -598,8 +598,8 @@ ${inner ? `<div class="spin rev">${inner.map((e, i) => { const a = (i * 360 / in
       };
       const TESTIMONIALS = [
         {
-          id: 'dave-berg',
-          name: 'Dave Berg',
+          id: 'david-berg',
+          name: 'David Berg',
           role: 'Integrations Manager',
           company: 'Echo Global Logistics',
           logo: 'assets/partners/echo-global-logistics.png',
